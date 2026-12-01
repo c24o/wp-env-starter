@@ -30,4 +30,7 @@ module.exports = {
 	// Only look for tests in the plugins' and themes' source code.
 	roots: [ '<rootDir>/plugins', '<rootDir>/themes' ],
 	testPathIgnorePatterns: [ '/node_modules/', '/build/', '/vendor/' ],
+
+	// A new project may have no JavaScript tests yet.
+	passWithNoTests: true,
 };
