@@ -88,6 +88,9 @@ run( 'docker', [
 	...( process.stdin.isTTY && process.stdout.isTTY ? [] : [ '-T' ] ),
 	'--user',
 	'0:0',
+	// Composer warns when it runs as root; here root is you.
+	'-e',
+	'COMPOSER_ALLOW_SUPERUSER=1',
 	'-w',
 	cwd,
 	container,

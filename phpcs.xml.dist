@@ -1,11 +1,13 @@
 <?xml version="1.0"?>
 <ruleset name="WP Env Starter">
-	<description>WordPress Coding Standards for theme, plugin and PHPUnit tests.</description>
+	<description>WordPress Coding Standards for the plugins and themes that have no PHPCS ruleset of their own.</description>
 
-	<!-- What to check: only our code, only PHP. -->
-	<file>themes</file>
-	<file>plugins</file>
-	<file>tests/phpunit</file>
+	<!--
+		`npm run lint:php` (bin/phpcs-all.sh) checks every plugin and theme: with its
+		own ruleset when it has one (like the .phpcs.xml.dist that `wp scaffold plugin`
+		and `wp scaffold plugin-tests` create), otherwise with this one.
+		Add here the text domain and prefix of every plugin or theme that uses it.
+	-->
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
@@ -18,8 +20,12 @@
 	<arg name="cache" value=".phpcs-cache"/>
 	<arg value="sp"/>
 
-	<!-- Lowest WordPress version the code must support. -->
+	<!-- Lowest PHP and WordPress versions the code must support. -->
+	<config name="testVersion" value="8.3-"/>
 	<config name="minimum_wp_version" value="7.1"/>
+
+	<!-- Code that wouldn't run on the PHP versions above. -->
+	<rule ref="PHPCompatibilityWP"/>
 
 	<!-- WordPress-Core + WordPress-Docs + WordPress-Extra. -->
 	<rule ref="WordPress"/>
@@ -28,22 +34,18 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="my-plugin"/>
 				<element value="my-theme"/>
 			</property>
 		</properties>
 	</rule>
 
-	<!-- Every global function, class, constant, hook and option must be prefixed. -->
+	<!-- Every global function, class, namespace, constant, hook and option must be prefixed. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="MY_THEME"/>
-				<element value="MY_PLUGIN"/>
+				<element value="my_theme"/>
 			</property>
 		</properties>
-		<!-- The test config must define WordPress's own constants (ABSPATH, DB_NAME…). -->
-		<exclude-pattern>*/tests/phpunit/integration/wp-tests-config.php</exclude-pattern>
 	</rule>
 
 	<!-- Tests: PHPUnit naming conventions differ from WordPress file naming. -->

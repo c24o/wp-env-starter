@@ -23,7 +23,7 @@ spl_autoload_register(
 			return;
 		}
 
-		// My_Plugin\Some_Folder\Class_Name → [ 'some-folder', 'class-name' ].
+		// For My_Plugin\Some_Folder\Class_Name: the folder "some-folder", the file "class-class-name.php".
 		$parts = explode( '\\', strtolower( str_replace( '_', '-', substr( $class_name, strlen( $prefix ) ) ) ) );
 		$file  = 'class-' . array_pop( $parts ) . '.php';
 		$path  = __DIR__ . '/' . ( $parts ? implode( '/', $parts ) . '/' : '' ) . $file;

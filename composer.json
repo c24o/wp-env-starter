@@ -4,11 +4,14 @@
 	"type": "project",
 	"license": "MIT",
 	"require": {
-		"php": ">=8.2"
+		"php": ">=8.3"
 	},
 	"require-dev": {
 		"brain/monkey": "^2.6",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+		"phpcompatibility/php-compatibility": "^10.0@alpha",
+		"phpcompatibility/phpcompatibility-paragonie": "^2.0@alpha",
+		"phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
 		"phpunit/phpunit": "^9.6",
 		"wp-coding-standards/wpcs": "^3.4",
 		"wp-phpunit/wp-phpunit": "^7.1",
@@ -16,7 +19,7 @@
 	},
 	"config": {
 		"platform": {
-			"php": "8.2.35"
+			"php": "8.3.0"
 		},
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
@@ -24,8 +27,8 @@
 		"sort-packages": true
 	},
 	"scripts": {
-		"phpcs": "phpcs",
-		"phpcbf": "phpcbf",
+		"lint:php": "bin/phpcs-all.sh",
+		"format:php": "bin/phpcs-all.sh --fix",
 		"test": [
 			"@test:unit",
 			"@test:unit-js",
@@ -38,8 +41,8 @@
 		"test:e2e": "npm run test:e2e"
 	},
 	"scripts-descriptions": {
-		"phpcs": "Check PHP code against the WordPress Coding Standards (rules in phpcs.xml.dist).",
-		"phpcbf": "Auto-fix PHP coding-standard issues.",
+		"lint:php": "Check every plugin and theme with PHPCS: its own ruleset when it has one, otherwise phpcs.xml.dist.",
+		"format:php": "Fix the PHPCS problems that can be fixed automatically, in every plugin and theme.",
 		"test": "Run all PHPUnit tests: unit, then integration.",
 		"test:unit": "Run the unit tests, without WordPress (config in phpunit.xml.dist).",
 		"test:integration": "Run the integration tests, with WordPress loaded (config in phpunit-integration.xml.dist)."
