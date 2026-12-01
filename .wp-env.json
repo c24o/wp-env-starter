@@ -2,9 +2,15 @@
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
 	"phpVersion": "8.3",
 	"testsEnvironment": false,
+	"themes": [ "./themes/my-theme" ],
 	"mappings": {
 		".htaccess": "./htaccess",
+		"wp-content/uploads": "./.wp-env-data/uploads",
+		"wp-content/upgrade": "./.wp-env-data/upgrade",
 		"wp-content/plugins": "./plugins",
 		"wp-content/project": "."
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli bash -c \"wp plugin activate --all && wp theme activate my-theme\""
 	}
 }

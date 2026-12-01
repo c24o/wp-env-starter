@@ -1,0 +1,13 @@
+/*
+Theme Name:        My Theme
+Description:       Sample block theme of the wp-env-starter template.
+Version:           0.1.0
+Requires at least: 7.1
+Requires PHP:      8.3
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       my-theme
+
+This file only holds the theme header. Styles live in theme.json, and the few
+that theme.json can't express in src/style.scss.
+*/

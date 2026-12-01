@@ -28,8 +28,8 @@ tests_add_filter(
 );
 
 // Use our theme without writing to the database (no switch_theme() side effects).
-tests_add_filter( 'pre_option_template', static fn(): string => 'my-theme-slug' );
-tests_add_filter( 'pre_option_stylesheet', static fn(): string => 'my-theme-slug' );
+tests_add_filter( 'pre_option_template', static fn(): string => 'my-theme' );
+tests_add_filter( 'pre_option_stylesheet', static fn(): string => 'my-theme' );
 
 // Start up the WordPress testing environment.
 require getenv( 'WP_PHPUNIT__DIR' ) . '/includes/bootstrap.php';

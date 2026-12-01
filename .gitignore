@@ -10,6 +10,9 @@ build/
 *.wp-env.override.json
 htaccess.local
 
+# Folders WordPress writes to (uploads, upgrades), created by `npm run env:start`
+.wp-env-data/
+
 # Tool caches
 .phpcs-cache
 .phpunit.cache/

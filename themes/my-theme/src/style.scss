@@ -1,0 +1,8 @@
+/**
+ * Theme styles that theme.json can't express. Keep this file small.
+ */
+
+:where(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
