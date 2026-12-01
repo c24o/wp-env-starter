@@ -58,7 +58,9 @@ if ( ! isRootlessDocker() ) {
 }
 
 // Where wp-env keeps this environment's docker-compose.yml.
-const configArgs = option( 'config' ) ? [ `--config=${ option( 'config' ) }` ] : [];
+const configArgs = option( 'config' )
+	? [ `--config=${ option( 'config' ) }` ]
+	: [];
 let status;
 try {
 	status = JSON.parse(
@@ -68,12 +70,16 @@ try {
 		} )
 	);
 } catch {
-	console.error( 'Could not read the wp-env status. Is the environment running?' );
+	console.error(
+		'Could not read the wp-env status. Is the environment running?'
+	);
 	process.exit( 1 );
 }
 
 if ( status.status !== 'running' ) {
-	const start = option( 'config' ) ? 'npm run env:test:start' : 'npm run env:start';
+	const start = option( 'config' )
+		? 'npm run env:test:start'
+		: 'npm run env:start';
 	console.error(
 		`The wp-env environment${ option( 'config' ) ? ` (${ option( 'config' ) })` : '' } isn't running. Start it with \`${ start }\`.`
 	);

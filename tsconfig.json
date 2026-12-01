@@ -1,0 +1,20 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"//": "TypeScript type checking (`npm run typecheck`) for every plugin and theme. wp-scripts compiles the code; tsc only checks it. JavaScript files are allowed but not type-checked: add `// @ts-check` at the top of one to check it too.",
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": [ "DOM", "DOM.Iterable", "ES2022" ],
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "react-jsx",
+		"strict": true,
+		"noEmit": true,
+		"allowJs": true,
+		"checkJs": false,
+		"isolatedModules": true,
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true
+	},
+	"include": [ "plugins/*/src", "themes/*/src" ]
+}

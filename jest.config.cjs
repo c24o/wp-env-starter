@@ -1,9 +1,11 @@
 /**
- * Jest configuration: unit tests for the JavaScript of the wp-env-starter theme and plugin.
+ * Jest configuration: unit tests for the JavaScript and TypeScript of every
+ * plugin and theme. Run them with `npm run test:unit:js` (no Docker needed).
  *
- * Run on the host (no Docker needed): npm run test:unit:js
+ * Tests live next to the code they test: `*.test.js`, `*.test.ts`, or files in
+ * a `test/` or `__tests__/` folder, inside each plugin's or theme's src/.
  *
- * @wordpress/scripts 37 runs Vitest by default; `wp-scripts test-unit-jest` keeps
+ * `@wordpress/scripts` 37 runs Vitest by default; `wp-scripts test-unit-jest` keeps
  * Jest but no longer supplies WordPress's defaults, so they are set here.
  * See node_modules/@wordpress/scripts/docs/vitest-migration.md ("Keep an existing Jest suite").
  */
@@ -11,19 +13,21 @@ module.exports = {
 	// WordPress's Jest defaults: jsdom browser environment, test file names, mocks for CSS imports…
 	preset: '@wordpress/jest-preset-default',
 
-	// Compile JSX and modern JavaScript the same way the block build does.
+	// Compile JSX, TypeScript and modern JavaScript the same way the build does.
 	transform: {
-		'\\.[jt]sx?$': [
+		'\\.[cm]?[jt]sx?$': [
 			'babel-jest',
 			{ presets: [ '@wordpress/babel-preset-default' ] },
 		],
 	},
 
-	// Only look for tests here (not in node_modules, the WordPress install, etc.).
-	roots: [ '<rootDir>/tests/js' ],
+	// Packages in node_modules aren't compiled, except these: they ship only
+	// ES modules, which Jest can't load. They're used by @wordpress/block-editor.
+	transformIgnorePatterns: [
+		'/node_modules/(?!(uuid|marked|@wordpress/theme|parsel-js)/)',
+	],
 
-	// The theme and plugin are symlinks to another repository. Node resolves a file's
-	// imports (e.g. @wordpress/element) from its REAL location, where there's no
-	// node_modules, so also look in this project's node_modules.
-	modulePaths: [ '<rootDir>/node_modules' ],
+	// Only look for tests in the plugins' and themes' source code.
+	roots: [ '<rootDir>/plugins', '<rootDir>/themes' ],
+	testPathIgnorePatterns: [ '/node_modules/', '/build/', '/vendor/' ],
 };

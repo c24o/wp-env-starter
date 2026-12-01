@@ -29,10 +29,11 @@
 		"composer": "node bin/wp-env-run.mjs --env-cwd=wp-content/project cli composer",
 		"build": "npm run build --workspaces --if-present",
 		"start": "node bin/start.mjs",
-		"lint:js": "wp-scripts lint-js plugins/*/src themes/*/src --no-error-on-unmatched-pattern",
+		"lint:js": "wp-scripts lint-js plugins/*/src themes/*/src bin eslint.config.cjs jest.config.cjs --no-error-on-unmatched-pattern",
 		"lint:css": "wp-scripts lint-style \"{plugins,themes}/*/src/**/*.{css,scss}\"",
 		"lint": "npm run lint:js && npm run lint:css",
-		"format": "wp-scripts format plugins/*/src themes/*/src",
+		"format": "wp-scripts format plugins/*/src themes/*/src bin eslint.config.cjs jest.config.cjs",
+		"typecheck": "tsc",
 		"lint:php": "npm run composer -- lint:php",
 		"format:php": "npm run composer -- format:php",
 		"lint:phpstan": "npm run composer -- lint:phpstan",
@@ -56,6 +57,7 @@
 		"babel-jest": "^30.5.0",
 		"concurrently": "^10.0.6",
 		"jest": "^30.5.0",
-		"jest-environment-jsdom": "^30.5.0"
+		"jest-environment-jsdom": "^30.5.0",
+		"typescript": "~6.0.3"
 	}
 }

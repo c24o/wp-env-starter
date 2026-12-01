@@ -16,7 +16,9 @@ const readJson = ( file ) => JSON.parse( readFileSync( file, 'utf8' ) );
 const { workspaces = [] } = readJson( path.join( root, 'package.json' ) );
 
 const commands = workspaces
-	.flatMap( ( pattern ) => globSync( `${ pattern }/package.json`, { cwd: root } ) )
+	.flatMap( ( pattern ) =>
+		globSync( `${ pattern }/package.json`, { cwd: root } )
+	)
 	.filter( ( file ) => readJson( path.join( root, file ) ).scripts?.start )
 	.map( ( file ) => ( {
 		command: 'npm start',
