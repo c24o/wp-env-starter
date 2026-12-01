@@ -1,0 +1,15 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"//": "TypeScript type checking of the end-to-end tests and the Playwright config, which run in Node (`npm run typecheck`). maxNodeModuleJsDepth lets TypeScript read the types of JavaScript files in node_modules, like the Playwright config of @wordpress/scripts.",
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": [ "node" ],
+		"maxNodeModuleJsDepth": 1
+	},
+	"include": [
+		"playwright.config.ts",
+		"tests/e2e",
+		"plugins/*/tests/e2e",
+		"themes/*/tests/e2e"
+	]
+}

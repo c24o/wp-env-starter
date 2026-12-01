@@ -4,17 +4,26 @@
  */
 const path = require( 'node:path' );
 const { globSync } = require( 'node:fs' );
+const wordpressPlugin = require( '@wordpress/eslint-plugin' );
 const wordpressConfig = require( '@wordpress/scripts/config/eslint.config.cjs' );
+
+const endToEndTestFiles = [ '**/tests/e2e/**/*.{js,ts}' ];
 
 const testFiles = [
 	'**/@(test|__tests__)/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}',
 	'**/*.@(test|spec).{js,jsx,ts,tsx,mjs,cjs,mts,cts}',
+	...endToEndTestFiles,
 ];
 
+// End-to-end tests (Playwright): WordPress's rules for them.
+const endToEndTests = wordpressPlugin.configs[ 'test-playwright' ].map(
+	( config ) => ( { ...config, files: endToEndTestFiles } )
+);
+
 /*
- * Test files import test tools (Jest, Testing Library) installed at the root,
- * not in their plugin's or theme's package.json. In each plugin and theme,
- * let test files use the dependencies of both.
+ * Test files import test tools (Jest, Testing Library, Playwright) installed
+ * at the root, not in their plugin's or theme's package.json. In each plugin
+ * and theme, let test files use the dependencies of both.
  */
 const testDependencies = globSync( '{plugins,themes}/*/package.json', {
 	cwd: __dirname,
@@ -44,6 +53,7 @@ const commandLineScripts = {
 
 module.exports = [
 	...wordpressConfig,
+	...endToEndTests,
 	...testDependencies,
 	commandLineScripts,
 ];
