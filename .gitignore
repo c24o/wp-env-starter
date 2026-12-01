@@ -5,9 +5,10 @@ vendor/
 # Compiled assets (each plugin/theme builds into its own build/ folder)
 build/
 
-# wp-env: personal overrides of .wp-env.json
+# wp-env: personal overrides of .wp-env.json, and the .htaccess with your Xdebug IP
 .wp-env.override.json
 *.wp-env.override.json
+htaccess.local
 
 # Tool caches
 .phpcs-cache

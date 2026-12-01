@@ -1,3 +1,24 @@
+# WordPress's .htaccess inside wp-env (mapped in .wp-env.json).
+#
+# Xdebug on Linux: if `npm run env:start:xdebug` doesn't reach your editor,
+# point Xdebug at your machine's IP. Don't edit this file (it's committed):
+#   1. Copy it to htaccess.local and add, with your IP:
+#        <IfModule mod_php.c>
+#          php_value xdebug.client_host 192.168.1.10
+#        </IfModule>
+#   2. Create .wp-env.override.json with:
+#        { "mappings": { ".htaccess": "./htaccess.local" } }
+#   3. Run `npm run env:start:xdebug`.
+# Both files are git-ignored.
+
+# The project root is mounted at wp-content/project so the CLI tools can reach
+# vendor/ and tests/. It must never be served over HTTP.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^wp-content/project(/|$) - [R=404,L]
+</IfModule>
+
+# BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -7,7 +28,4 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.php [L]
 </IfModule>
-
-<IfModule mod_php.c>
-  php_value xdebug.client_host XXX.XXX.XXX.XXX
-</IfModule>
+# END WordPress
