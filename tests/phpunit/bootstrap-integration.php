@@ -3,7 +3,7 @@
  * PHPUnit bootstrap for the integration tests (phpunit-integration.xml.dist):
  * loads WordPress with every plugin in plugins/ active and the project's theme.
  *
- * Runs inside the wp-env test instance (`npm run test:integration:php`), which
+ * Runs inside the wp-env test instance (`npm run test:integration`), which
  * ships WordPress's own test library, matching its WordPress version, in
  * WP_TESTS_DIR. The plugins' scaffolded tests/bootstrap.php files aren't used.
  *
@@ -13,7 +13,7 @@
 $tests_dir = getenv( 'WP_TESTS_DIR' );
 
 if ( false === $tests_dir || ! is_readable( "$tests_dir/includes/functions.php" ) ) {
-	echo 'WordPress test library not found. Start the test instance (`npm run env:test:start`) and run the tests with `npm run test:integration:php`.' . PHP_EOL;
+	echo 'WordPress test library not found. Start the test instance (`npm run env:test:start`) and run the tests with `npm run test:integration`.' . PHP_EOL;
 	exit( 1 );
 }
 

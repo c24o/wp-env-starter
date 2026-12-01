@@ -39,22 +39,13 @@
 		"lint:php": "bin/phpcs-all.sh",
 		"format:php": "bin/phpcs-all.sh --fix",
 		"lint:phpstan": "phpstan analyse --memory-limit=1G",
-		"test": [
-			"@test:unit",
-			"@test:unit-js",
-			"@test:integration",
-			"@test:e2e"
-		],
 		"test:unit": "phpunit --test-suffix=-test.php",
-		"test:unit-js": "npm run test:unit:js",
-		"test:integration": "phpunit -c phpunit-integration.xml.dist",
-		"test:e2e": "npm run test:e2e"
+		"test:integration": "phpunit -c phpunit-integration.xml.dist"
 	},
 	"scripts-descriptions": {
 		"lint:php": "Check every plugin and theme with PHPCS: its own ruleset when it has one, otherwise phpcs.xml.dist.",
 		"format:php": "Fix the PHPCS problems that can be fixed automatically, in every plugin and theme.",
 		"lint:phpstan": "Analyse every plugin and theme with PHPStan (config in phpstan.neon.dist).",
-		"test": "Run all PHPUnit tests: unit, then integration.",
 		"test:unit": "Run the unit tests (no WordPress) of every plugin and theme (config in phpunit.xml.dist).",
 		"test:integration": "Run the integration tests (WordPress loaded) of every plugin and theme, inside the wp-env test instance (config in phpunit-integration.xml.dist)."
 	}

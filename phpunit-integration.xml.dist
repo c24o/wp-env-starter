@@ -6,7 +6,7 @@
 
 	Runs inside the wp-env test instance, on its own `wptests_` tables:
 	  npm run env:test:start
-	  npm run test:integration:php
+	  npm run test:integration
 	To run a single test file, add its path after npm's double dash.
 
 	In each plugin or theme, integration tests go in tests/test-*.php: the
