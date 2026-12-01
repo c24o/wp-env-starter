@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	PHPUnit configuration for the UNIT tests: no WordPress, no database.
+	WordPress functions are faked with Brain Monkey (tests/phpunit/unit/Base_Unit_Test_Case.php).
+	Run inside the container, from /project:
+	  docker compose -f docker/docker-compose.yml exec -w /project wordpress composer test:unit
+	Integration tests (WordPress loaded) use phpunit-integration.xml.dist; `composer test` runs both.
+
+	PHPUnit 9.6: the newest major version the WordPress test suite (wp-phpunit) supports.
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/phpunit/unit/bootstrap.php"
+	cacheResultFile=".phpunit.cache/unit-results"
+	colors="true"
+	failOnRisky="true"
+	failOnWarning="true"
+	beStrictAboutOutputDuringTests="true"
+>
+	<testsuites>
+		<testsuite name="unit">
+			<!-- One test class per file, named after the class: WP_Env_Starter_Something_Test.php. -->
+			<directory suffix="Test.php">tests/phpunit/unit</directory>
+		</testsuite>
+	</testsuites>
+
+	<coverage>
+		<include>
+			<directory suffix=".php">themes</directory>
+			<directory suffix=".php">plugins</directory>
+		</include>
+	</coverage>
+</phpunit>

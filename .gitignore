@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Compiled assets (each plugin/theme builds into its own build/ folder)
+build/
+
+# wp-env: personal overrides of .wp-env.json
+.wp-env.override.json
+*.wp-env.override.json
+
+# Tool caches
+.phpcs-cache
+.phpunit.cache/
+.phpunit.result.cache
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# Test results and reports
+coverage/
+test-results/
+playwright-report/
+blob-report/
+artifacts/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~

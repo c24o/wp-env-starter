@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	PHPUnit configuration for the INTEGRATION tests: WordPress is loaded. Tests extend WP_UnitTestCase.
+	Run inside the container, from /project:
+	  docker compose -f docker/docker-compose.yml exec -w /project wordpress composer test:integration
+	Tests run against the separate test database (WORDPRESS_TESTS_DB_*), never the site database.
+
+	PHPUnit 9.6: the newest major version the WordPress test suite (wp-phpunit) supports.
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/phpunit/integration/bootstrap.php"
+	cacheResultFile=".phpunit.cache/integration-results"
+	colors="true"
+	failOnRisky="true"
+	failOnWarning="true"
+	beStrictAboutOutputDuringTests="true"
+>
+	<testsuites>
+		<testsuite name="integration">
+			<!-- One test class per file, named after the class: WP_Env_Starter_Something_Test.php. -->
+			<directory suffix="Test.php">tests/phpunit/integration</directory>
+		</testsuite>
+	</testsuites>
+
+	<coverage>
+		<include>
+			<directory suffix=".php">themes</directory>
+			<directory suffix=".php">plugins</directory>
+		</include>
+	</coverage>
+</phpunit>
