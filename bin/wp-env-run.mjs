@@ -72,6 +72,14 @@ try {
 	process.exit( 1 );
 }
 
+if ( status.status !== 'running' ) {
+	const start = option( 'config' ) ? 'npm run env:test:start' : 'npm run env:start';
+	console.error(
+		`The wp-env environment${ option( 'config' ) ? ` (${ option( 'config' ) })` : '' } isn't running. Start it with \`${ start }\`.`
+	);
+	process.exit( 1 );
+}
+
 // Paths are relative to the WordPress root, as with `wp-env run --env-cwd`.
 const cwd = path.posix.resolve( '/var/www/html', option( 'env-cwd' ) ?? '.' );
 

@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	PHPUnit configuration for the INTEGRATION tests: WordPress is loaded. Tests extend WP_UnitTestCase.
-	Run inside the container, from /project:
-	  docker compose -f docker/docker-compose.yml exec -w /project wordpress composer test:integration
-	Tests run against the separate test database (WORDPRESS_TESTS_DB_*), never the site database.
+	PHPUnit configuration for the INTEGRATION tests of every plugin and theme:
+	WordPress is loaded, with every plugin in plugins/ active and the project's
+	theme (tests/phpunit/bootstrap-integration.php). Tests extend WP_UnitTestCase.
 
-	PHPUnit 9.6: the newest major version the WordPress test suite (wp-phpunit) supports.
+	Runs inside the wp-env test instance, on its own `wptests_` tables:
+	  npm run env:test:start
+	  npm run test:integration:php
+	To run a single test file, add its path after npm's double dash.
+
+	In each plugin or theme, integration tests go in tests/test-*.php: the
+	convention of `wp scaffold plugin-tests`. Blocks and theme styles come from
+	build/, so run `npm run build` first.
+
+	Unit tests (no WordPress) use phpunit.xml.dist.
 -->
 <phpunit
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-	bootstrap="tests/phpunit/integration/bootstrap.php"
+	bootstrap="tests/phpunit/bootstrap-integration.php"
 	cacheResultFile=".phpunit.cache/integration-results"
 	colors="true"
 	failOnRisky="true"
@@ -19,15 +27,15 @@
 >
 	<testsuites>
 		<testsuite name="integration">
-			<!-- One test class per file, named after the class: WP_Env_Starter_Something_Test.php. -->
-			<directory suffix="Test.php">tests/phpunit/integration</directory>
+			<directory prefix="test-" suffix=".php">plugins/*/tests</directory>
+			<directory prefix="test-" suffix=".php">themes/*/tests</directory>
 		</testsuite>
 	</testsuites>
 
 	<coverage>
 		<include>
-			<directory suffix=".php">themes</directory>
-			<directory suffix=".php">plugins</directory>
+			<directory suffix=".php">plugins/*/includes</directory>
+			<directory suffix=".php">themes/*/includes</directory>
 		</include>
 	</coverage>
 </phpunit>

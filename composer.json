@@ -9,6 +9,7 @@
 	"require-dev": {
 		"brain/monkey": "^2.6",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+		"php-stubs/wordpress-tests-stubs": "^7.1",
 		"phpcompatibility/php-compatibility": "^10.0@alpha",
 		"phpcompatibility/phpcompatibility-paragonie": "^2.0@alpha",
 		"phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
@@ -17,7 +18,6 @@
 		"phpunit/phpunit": "^9.6",
 		"szepeviktor/phpstan-wordpress": "^2.0",
 		"wp-coding-standards/wpcs": "^3.4",
-		"wp-phpunit/wp-phpunit": "^7.1",
 		"yoast/phpunit-polyfills": "^4.0"
 	},
 	"autoload-dev": {
@@ -56,6 +56,6 @@
 		"lint:phpstan": "Analyse every plugin and theme with PHPStan (config in phpstan.neon.dist).",
 		"test": "Run all PHPUnit tests: unit, then integration.",
 		"test:unit": "Run the unit tests (no WordPress) of every plugin and theme (config in phpunit.xml.dist).",
-		"test:integration": "Run the integration tests, with WordPress loaded (config in phpunit-integration.xml.dist)."
+		"test:integration": "Run the integration tests (WordPress loaded) of every plugin and theme, inside the wp-env test instance (config in phpunit-integration.xml.dist)."
 	}
 }
