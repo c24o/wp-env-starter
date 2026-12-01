@@ -46,6 +46,8 @@
 				<element value="my_theme"/>
 			</property>
 		</properties>
+		<!-- Test bootstraps define WordPress's own constants (ABSPATH…). -->
+		<exclude-pattern>*/tests/*</exclude-pattern>
 	</rule>
 
 	<!-- Tests: PHPUnit naming conventions differ from WordPress file naming. -->

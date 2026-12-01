@@ -39,6 +39,14 @@
 		<!-- The test bootstrap defines the WordPress test suite's own variables and constants. -->
 		<exclude-pattern>/tests/</exclude-pattern>
 	</rule>
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<!-- Unit tests extend the project's Base_Unit_Test_Case (tests/phpunit). -->
+			<property name="custom_test_classes" type="array">
+				<element value="Base_Unit_Test_Case"/>
+			</property>
+		</properties>
+	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<!-- Value: replace the text domain used. -->

@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	PHPUnit configuration for the UNIT tests: no WordPress, no database.
-	WordPress functions are faked with Brain Monkey (tests/phpunit/unit/Base_Unit_Test_Case.php).
-	Run inside the container, from /project:
-	  docker compose -f docker/docker-compose.yml exec -w /project wordpress composer test:unit
-	Integration tests (WordPress loaded) use phpunit-integration.xml.dist; `composer test` runs both.
+	PHPUnit configuration for the UNIT tests of every plugin and theme: no WordPress, no database.
+	WordPress functions are faked with Brain Monkey: tests extend Base_Unit_Test_Case (tests/phpunit).
 
-	PHPUnit 9.6: the newest major version the WordPress test suite (wp-phpunit) supports.
+	Run them with `npm run test:unit:php`. To run a single plugin's tests, add its
+	folder after npm's double dash, e.g. plugins/my-plugin/tests/unit.
+
+	In each plugin or theme:
+	  - Unit tests go in tests/unit/*-test.php. Never name them test-*.php: the
+	    scaffolded phpunit.xml.dist of a plugin runs those with WordPress loaded.
+	  - Its classes are loaded by tests/phpunit/bootstrap-unit.php, from its
+	    includes/autoloader.php, plus an optional tests/unit/bootstrap.php.
+
+	Integration tests (WordPress loaded) use phpunit-integration.xml.dist.
 -->
 <phpunit
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-	bootstrap="tests/phpunit/unit/bootstrap.php"
+	bootstrap="tests/phpunit/bootstrap-unit.php"
 	cacheResultFile=".phpunit.cache/unit-results"
 	colors="true"
 	failOnRisky="true"
@@ -20,15 +26,15 @@
 >
 	<testsuites>
 		<testsuite name="unit">
-			<!-- One test class per file, named after the class: WP_Env_Starter_Something_Test.php. -->
-			<directory suffix="Test.php">tests/phpunit/unit</directory>
+			<directory suffix="-test.php">plugins/*/tests/unit</directory>
+			<directory suffix="-test.php">themes/*/tests/unit</directory>
 		</testsuite>
 	</testsuites>
 
 	<coverage>
 		<include>
-			<directory suffix=".php">themes</directory>
-			<directory suffix=".php">plugins</directory>
+			<directory suffix=".php">plugins/*/includes</directory>
+			<directory suffix=".php">themes/*/includes</directory>
 		</include>
 	</coverage>
 </phpunit>

@@ -52,6 +52,16 @@ for dir in "$root"/plugins/*/ "$root"/themes/*/; do
 	fi
 done
 
+# The project's shared PHP test code, with the root ruleset.
+if [ -d "$root/tests/phpunit" ]; then
+	echo "> tests/phpunit: $tool with phpcs.xml.dist"
+	(cd "$root" && "$bin" "$@" tests/phpunit)
+	status=$?
+	if { [ "$tool" = phpcs ] && [ "$status" -ne 0 ]; } || [ "$status" -gt 1 ]; then
+		failed+=("tests/phpunit")
+	fi
+fi
+
 if [ ${#failed[@]} -gt 0 ]; then
 	echo "$tool found problems in: ${failed[*]}" >&2
 	exit 1
