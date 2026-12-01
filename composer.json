@@ -12,7 +12,10 @@
 		"phpcompatibility/php-compatibility": "^10.0@alpha",
 		"phpcompatibility/phpcompatibility-paragonie": "^2.0@alpha",
 		"phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
+		"phpstan/extension-installer": "^1.4",
+		"phpstan/phpstan": "^2.3",
 		"phpunit/phpunit": "^9.6",
+		"szepeviktor/phpstan-wordpress": "^2.0",
 		"wp-coding-standards/wpcs": "^3.4",
 		"wp-phpunit/wp-phpunit": "^7.1",
 		"yoast/phpunit-polyfills": "^4.0"
@@ -22,13 +25,15 @@
 			"php": "8.3.0"
 		},
 		"allow-plugins": {
-			"dealerdirect/phpcodesniffer-composer-installer": true
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
 		},
 		"sort-packages": true
 	},
 	"scripts": {
 		"lint:php": "bin/phpcs-all.sh",
 		"format:php": "bin/phpcs-all.sh --fix",
+		"lint:phpstan": "phpstan analyse --memory-limit=1G",
 		"test": [
 			"@test:unit",
 			"@test:unit-js",
@@ -43,6 +48,7 @@
 	"scripts-descriptions": {
 		"lint:php": "Check every plugin and theme with PHPCS: its own ruleset when it has one, otherwise phpcs.xml.dist.",
 		"format:php": "Fix the PHPCS problems that can be fixed automatically, in every plugin and theme.",
+		"lint:phpstan": "Analyse every plugin and theme with PHPStan (config in phpstan.neon.dist).",
 		"test": "Run all PHPUnit tests: unit, then integration.",
 		"test:unit": "Run the unit tests, without WordPress (config in phpunit.xml.dist).",
 		"test:integration": "Run the integration tests, with WordPress loaded (config in phpunit-integration.xml.dist)."

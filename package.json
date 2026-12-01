@@ -32,6 +32,7 @@
 		"format": "wp-scripts format plugins/*/src themes/*/src",
 		"lint:php": "npm run composer -- lint:php",
 		"format:php": "npm run composer -- format:php",
+		"lint:phpstan": "npm run composer -- lint:phpstan",
 		"test:unit:js": "wp-scripts test-unit-jest",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
