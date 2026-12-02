@@ -11,7 +11,9 @@ see `README.md`.
    commands that cover what you changed (see [Commands](#commands)). Report failures as they
    are; don't weaken a check, skip a test or add an ignore rule to make it pass, unless asked.
    GitHub Actions runs the same checks on every push and pull request
-   (`.github/workflows/ci.yml`).
+   (`.github/workflows/ci.yml`), and a git pre-commit hook runs them before every commit
+   (`.githooks/pre-commit`; both sites must be running). Never skip it with
+   `git commit --no-verify` unless asked.
 2. **Run tools through the npm scripts**, never directly. PHP tools run inside the wp-env
    containers, with the project's PHP version, through `npm run composer`.
 3. **Never use `npx wp-env run`** for anything that writes files. With rootless Docker it runs

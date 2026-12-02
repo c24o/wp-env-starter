@@ -290,6 +290,19 @@ request, in three parallel jobs:
 When end-to-end tests fail, the run keeps their report, screenshots and traces for 7 days, as
 the `playwright-report` artifact.
 
+## Checks before each commit
+
+A git pre-commit hook (`.githooks/pre-commit`) runs `npm run lint` and `npm test` before every
+commit, and blocks the commit if any check fails. `npm install` enables it: the `prepare`
+script sets git's `core.hooksPath` to `.githooks`.
+
+- Both sites must be running: `npm run env:start` and `npm run env:test:start`.
+- The checks take about a minute, and run on the files as they are in the working tree, not
+  only on what's staged.
+- To commit without the checks: `git commit --no-verify` (or `-n`).
+- If Node comes from nvm and isn't on the `PATH` (e.g. VS Code's commit button), the hook loads
+  nvm and the version in `.nvmrc`.
+
 ## VS Code
 
 Open the project through its `.code-workspace` file. VS Code then offers to install the

@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+# Git pre-commit hook: checks the project before every commit, and blocks the
+# commit if a check fails. Runs `npm run lint` (ESLint, stylelint, TypeScript,
+# PHPCS, PHPStan), then `npm test` (unit, integration and end-to-end tests).
+#
+# Commit without the checks:  git commit --no-verify   (or -n)
+#
+# `npm install` enables it: its "prepare" script sets `core.hooksPath` to .githooks.
+# The checks run on the files as they are in the working tree.
+
+fail() {
+	echo ""
+	echo "pre-commit: $1 failed, so the commit was blocked."
+	echo "Fix the problems, or commit anyway with: git commit --no-verify"
+	exit 1
+}
+
+# Git clients started outside a terminal (e.g. VS Code's commit button) may not
+# have Node on their PATH when it comes from nvm: load nvm if npm is missing.
+if ! command -v npm >/dev/null 2>&1; then
+	for nvm in "${NVM_DIR:-}/nvm.sh" "$HOME/.nvm/nvm.sh" "$HOME/.config/nvm/nvm.sh"; do
+		if [ -s "$nvm" ]; then
+			# nvm looks for the installed Node versions in NVM_DIR (~/.nvm by default).
+			NVM_DIR="$(dirname "$nvm")"
+			export NVM_DIR
+			# shellcheck source=/dev/null
+			. "$nvm" >/dev/null 2>&1
+			nvm use >/dev/null 2>&1 || true
+			break
+		fi
+	done
+fi
+if ! command -v npm >/dev/null 2>&1; then
+	fail "Finding npm"
+fi
+
+echo "pre-commit: npm run lint && npm test (skip with git commit --no-verify)"
+
+npm run lint || fail "npm run lint"
+npm test || fail "npm test"
