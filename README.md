@@ -274,6 +274,20 @@ The sample plugin and theme have a reference test of each kind.
 - Failed tests leave screenshots and traces in `artifacts/test-results/`, and an HTML report
   in `playwright-report/` (`npx playwright show-report`).
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and every pull
+request, in three parallel jobs:
+
+| Job | Runs |
+|---|---|
+| JavaScript and TypeScript | ESLint, stylelint, TypeScript, Jest and the build. |
+| PHP | PHPCS, PHPStan and the PHPUnit unit tests, with the project's lowest PHP version (from `.wp-env.json`). |
+| WordPress | The PHPUnit integration tests and the Playwright tests, in the wp-env test site. |
+
+When end-to-end tests fail, the run keeps their report, screenshots and traces for 7 days, as
+the `playwright-report` artifact.
+
 ## Xdebug on Linux
 
 Start the site with `npm run env:start:xdebug` and use the **Listen for Xdebug (wp-env)**

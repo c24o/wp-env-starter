@@ -1,0 +1,119 @@
+# Checks and tests every push to main and every pull request: the same commands
+# as `npm run lint` and `npm test` locally.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch or pull request cancels the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: JavaScript and TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: ESLint
+        run: npm run lint:js
+
+      - name: stylelint
+        run: npm run lint:css
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Jest
+        run: npm run test:unit:js
+
+      - name: Build
+        run: npm run build
+
+  php:
+    name: PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The project's lowest PHP version: the one in .wp-env.json.
+      - name: Read the PHP version
+        id: php
+        run: echo "version=$(jq -r .phpVersion .wp-env.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ steps.php.outputs.version }}
+          tools: composer:v2
+          coverage: none
+
+      - run: composer install --no-interaction --no-progress
+
+      - name: PHPCS
+        run: composer lint:php
+
+      - name: PHPStan
+        run: composer lint:phpstan
+
+      - name: PHPUnit unit tests
+        run: composer test:unit
+
+  wordpress:
+    name: WordPress (integration and end-to-end tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # The tests load the blocks and styles from build/.
+      - name: Build
+        run: npm run build
+
+      - name: Start the test site
+        run: npm run env:test:start
+
+      - name: Install the PHP tools in the test site
+        run: npm run env:run -- --config=.wp-env.test.json --env-cwd=wp-content/project cli composer install --no-interaction --no-progress
+
+      - name: PHPUnit integration tests
+        run: npm run test:integration
+
+      - name: Install Playwright's browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright end-to-end tests
+        run: npm run test:e2e
+
+      # Screenshots, traces and the HTML report of failed tests.
+      - name: Upload the end-to-end test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            artifacts/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

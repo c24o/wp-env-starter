@@ -54,7 +54,8 @@ const run = ( bin, binArgs ) => {
 };
 
 if ( ! isRootlessDocker() ) {
-	run( wpEnv, [ 'run', ...options, container, ...command ] );
+	// `--`: the command's own options (e.g. --version) must not reach wp-env.
+	run( wpEnv, [ 'run', ...options, container, '--', ...command ] );
 }
 
 // Where wp-env keeps this environment's docker-compose.yml.

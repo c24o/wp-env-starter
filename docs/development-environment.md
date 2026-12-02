@@ -10,6 +10,8 @@ see `README.md`.
 1. **Check your work before you finish.** Run `npm run lint` and `npm test`, or at least the
    commands that cover what you changed (see [Commands](#commands)). Report failures as they
    are; don't weaken a check, skip a test or add an ignore rule to make it pass, unless asked.
+   GitHub Actions runs the same checks on every push and pull request
+   (`.github/workflows/ci.yml`).
 2. **Run tools through the npm scripts**, never directly. PHP tools run inside the wp-env
    containers, with the project's PHP version, through `npm run composer`.
 3. **Never use `npx wp-env run`** for anything that writes files. With rootless Docker it runs
