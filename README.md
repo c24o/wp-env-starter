@@ -49,10 +49,12 @@ A local PHP is only useful for live PHPCS warnings in your editor.
    npm run composer -- install
    ```
 
-4. Build the plugins' and themes' assets, then check that everything works:
+   The first start also builds the plugins' and themes' assets: `build/` folders aren't in
+   git, and WordPress loads blocks from them.
+
+4. Check that everything works:
 
    ```sh
-   npm run build
    npm run lint
    npm test
    ```
@@ -114,7 +116,7 @@ After editing `.wp-env.json`, `htaccess` or `htaccess.local`, restart the site:
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds every plugin and theme (`wp-scripts build`). |
+| `npm run build` | Builds every plugin and theme (`wp-scripts build`). Starting a site also builds those that have never been built. |
 | `npm start` | Watches and rebuilds every plugin and theme at once. |
 
 ### Lint and format

@@ -48,7 +48,9 @@ in Docker:
 - Restart a site after editing `.wp-env.json`, `.wp-env.test.json` or `htaccess`:
   `npm run env:stop && npm run env:start`.
 - Start the sites with the npm scripts, not `npx wp-env start`: they first create the writable
-  `.wp-env-data/` folders that WordPress needs with rootless Docker.
+  `.wp-env-data/` folders that WordPress needs with rootless Docker, and build the plugins and
+  themes that have no `build/` folder yet. Without `build/`, a create-block plugin makes
+  WordPress print notices on every page, which also break logging in.
 - WordPress can't write to `plugins/` and `themes/`: plugins can't be installed or updated from
   wp-admin. Add dependencies to the project instead.
 
