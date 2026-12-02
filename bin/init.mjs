@@ -399,7 +399,7 @@ readline?.close();
  * ------------------------------------------------------------------------ */
 
 if ( plugin === 'remove' ) {
-	// Keep the folder, even empty: wp-env and Jest expect it.
+	// Keep the folder, even empty: wp-env maps it into WordPress.
 	if ( onlyEntryIs( 'plugins', SAMPLE_PLUGIN ) ) {
 		create( 'plugins/.gitkeep', '' );
 	}

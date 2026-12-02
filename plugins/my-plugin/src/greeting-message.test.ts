@@ -1,7 +1,7 @@
 /**
  * Reference unit test for TypeScript code: a pure function.
  */
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 
 import { greetingMessage } from './greeting-message';
 

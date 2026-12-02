@@ -1,6 +1,6 @@
 {
 	"name": "c24o/wp-env-starter",
-	"description": "Development tooling (PHPCS, PHPUnit, Jest, Playwright) for WordPress.",
+	"description": "Development tooling (PHPCS, PHPStan, PHPUnit, Vitest, Playwright) for WordPress.",
 	"type": "project",
 	"license": "MIT",
 	"require": {

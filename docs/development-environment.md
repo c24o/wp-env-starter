@@ -68,7 +68,7 @@ in Docker:
 | `npm run lint:phpstan` | PHPStan, level 6. | development site |
 | `npm run format` | Fixes what can be fixed automatically: Prettier and PHPCBF. | development site |
 | `npm test` | All the tests below, stopping at the first failure. | both sites |
-| `npm run test:unit:js` | Jest. | |
+| `npm run test:unit:js` | Vitest. | |
 | `npm run test:unit:php` | PHPUnit unit tests, without WordPress. | development site |
 | `npm run test:integration` | PHPUnit integration tests, with WordPress. | test site |
 | `npm run test:e2e` | Playwright end-to-end tests. Starts the test site if needed. | |
@@ -83,7 +83,7 @@ Run only part of a suite:
 
 | Suite | Example |
 |---|---|
-| Jest | `npm run test:unit:js -- plugins/<plugin>/src/<file>.test.ts` |
+| Vitest | `npm run test:unit:js -- plugins/<plugin>/src/<file>.test.ts` |
 | PHPUnit unit, one folder | `npm run test:unit:php -- plugins/<plugin>/tests/unit` |
 | PHPUnit, by name | `npm run test:unit:php -- -- --filter=<test or class>` |
 | PHPUnit integration, by name | `npm run test:integration -- -- --filter=<test or class>` |
@@ -145,7 +145,7 @@ Tests live inside their plugin or theme:
 |---|---|---|---|
 | PHP unit | `tests/unit/*-test.php` | `extends \Base_Unit_Test_Case` | No WordPress: fake its functions with Brain Monkey |
 | PHP integration | `tests/test-*.php` | `extends \WP_UnitTestCase` | WordPress loaded, all plugins and the theme active |
-| JS/TS unit | next to the code: `*.test.js`, `*.test.ts` | `@jest/globals` | Testing Library for React components |
+| JS/TS unit | next to the code: `*.test.js`, `*.test.ts` | `vitest` | Testing Library for React components |
 | End-to-end | `tests/e2e/*.spec.ts`; whole site: root `tests/e2e/` | `@wordpress/e2e-test-utils-playwright` | Runs against the test site |
 
 When the template's sample plugin (`plugins/my-plugin`) or theme is still in the project, its
@@ -180,6 +180,6 @@ tests are references for each kind: follow them.
 | `lint:php`, `lint:phpstan` or PHPUnit can't find `vendor/` | Run `npm run composer -- install`. |
 | A change to `htaccess` or `.wp-env.json` has no effect | Restart the site. |
 | Permission denied when a container writes a file | A command ran through `npx wp-env run`: use the npm scripts. |
-| Jest: "Must use import to load ES Module: …/node_modules/<package>/…" | Add the package to `transformIgnorePatterns` in `jest.config.cjs`. |
+| Vitest can't load a package from `node_modules` (e.g. "needs an import attribute") | Add it to `deps.optimizer.client.include` in `vitest.config.mjs`. |
 | An integration or end-to-end test can't find a block or style | Run `npm run build`. |
 | PHPStan: a generated `*_block_init()` function has no return type | Already ignored in `phpstan.neon.dist`; don't add a type to the generated code. |

@@ -12,7 +12,7 @@ environment, with coding standards, static analysis and tests already wired up.
 | PHP tests | PHPUnit: unit tests with Brain Monkey, integration tests with the WordPress test suite |
 | JS/TS standards | ESLint, stylelint and Prettier, with the WordPress configurations (`@wordpress/scripts`) |
 | TypeScript | Strict type checking with `tsc` |
-| JS/TS tests | Jest, with Testing Library for React components |
+| JS/TS tests | Vitest, with Testing Library for React components |
 | End-to-end tests | Playwright, with `@wordpress/e2e-test-utils-playwright` |
 
 The project supports **PHP 8.3+** and **WordPress 7.1+** by default. `npm run init` changes both.
@@ -86,7 +86,7 @@ phpunit.xml.dist            PHPUnit unit tests
 phpunit-integration.xml.dist  PHPUnit integration tests
 tsconfig.json               TypeScript (plugins' and themes' code)
 tsconfig.e2e.json           TypeScript (end-to-end tests)
-jest.config.cjs             Jest
+vitest.config.mjs           Vitest (and vitest.setup.mjs)
 playwright.config.ts        Playwright
 eslint.config.cjs           ESLint
 ```
@@ -136,8 +136,8 @@ After editing `.wp-env.json`, `htaccess` or `htaccess.local`, restart the site:
 | Command | What it does | Needs |
 |---|---|---|
 | `npm test` | All of the below, stopping at the first failure. | both sites |
-| `npm run test:unit` | Jest and PHPUnit unit tests. | development site |
-| `npm run test:unit:js` | Jest. | |
+| `npm run test:unit` | Vitest and PHPUnit unit tests. | development site |
+| `npm run test:unit:js` | Vitest. `test:unit:js:watch` reruns the tests when files change. | |
 | `npm run test:unit:php` | PHPUnit unit tests. | development site |
 | `npm run test:integration` | PHPUnit integration tests. | test site |
 | `npm run test:e2e` | Playwright. Starts the test site if it isn't running. | |
@@ -237,7 +237,7 @@ automatically:
 |---|---|---|---|
 | PHP unit | `tests/unit/*-test.php` | `\Base_Unit_Test_Case` | `phpunit.xml.dist` |
 | PHP integration | `tests/test-*.php` | `\WP_UnitTestCase` | `phpunit-integration.xml.dist` |
-| JS/TS unit | next to the code: `*.test.js`, `*.test.ts` | Jest | `jest.config.cjs` |
+| JS/TS unit | next to the code: `*.test.js`, `*.test.ts` | Vitest | `vitest.config.mjs` |
 | End-to-end | `tests/e2e/*.spec.ts` (and the root `tests/e2e/`) | `@wordpress/e2e-test-utils-playwright` | `playwright.config.ts` |
 
 The sample plugin and theme have a reference test of each kind.
@@ -283,7 +283,7 @@ request, in three parallel jobs:
 
 | Job | Runs |
 |---|---|
-| JavaScript and TypeScript | ESLint, stylelint, TypeScript, Jest and the build. |
+| JavaScript and TypeScript | ESLint, stylelint, TypeScript, Vitest and the build. |
 | PHP | PHPCS, PHPStan and the PHPUnit unit tests, with the project's lowest PHP version (from `.wp-env.json`). |
 | WordPress | The PHPUnit integration tests and the Playwright tests, in the wp-env test site. |
 
@@ -361,10 +361,15 @@ inside the containers, so they can't write to your files. The project works arou
 - **PHPCompatibilityWP 3.0 alpha** (with PHPCompatibility 10.0.0-alpha2): the stable version
   has no checks for PHP 8. Alpha 3 of PHPCompatibility needs PHP_CodeSniffer 4, which WPCS
   doesn't support yet.
-- **Jest** runs through `wp-scripts test-unit-jest` (since `@wordpress/scripts` 37, the default
-  is Vitest). Some dependencies of `@wordpress/block-editor` ship only ES modules, so
-  `jest.config.cjs` compiles them. A new one shows as "Must use import to load ES Module":
-  add it to `transformIgnorePatterns`.
+- **Vitest 5**, the default test runner of `@wordpress/scripts` since version 36 (it runs
+  through `wp-scripts test-unit-js`). `vitest.config.mjs` reads JSX in `.js` files, as
+  create-block writes them, and pre-bundles the block editor packages
+  (`deps.optimizer.client`): `@wordpress/blocks` imports a JSON file in a way Node rejects. If
+  a test imports another package that fails to load, add it to that list. Vite may suggest
+  `@vitejs/plugin-react` instead of `@vitejs/plugin-react-swc`: the project follows
+  WordPress's migration guide, which uses the latter.
+- **Jest**: the template used it until the `jest-final` git tag. Start from that tag for a
+  project that needs Jest.
 - **PHPStan** ignores the missing return type of the `*_block_init()` function that
   create-block generates, so generated code stays as it is.
 

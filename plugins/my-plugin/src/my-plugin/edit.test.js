@@ -1,7 +1,7 @@
 /**
  * Reference unit test for a React component: the block in the editor.
  */
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 import Edit from './edit';
@@ -12,6 +12,6 @@ describe( 'Edit', () => {
 
 		expect(
 			screen.getByText( 'My Plugin – hello from the editor!' )
-		).toBeTruthy();
+		).toBeInTheDocument();
 	} );
 } );

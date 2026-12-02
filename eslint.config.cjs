@@ -21,7 +21,7 @@ const endToEndTests = wordpressPlugin.configs[ 'test-playwright' ].map(
 );
 
 /*
- * Test files import test tools (Jest, Testing Library, Playwright) installed
+ * Test files import test tools (Vitest, Testing Library, Playwright) installed
  * at the root, not in their plugin's or theme's package.json. In each plugin
  * and theme, let test files use the dependencies of both.
  */
