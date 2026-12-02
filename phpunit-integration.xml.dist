@@ -7,7 +7,8 @@
 	Runs inside the wp-env test instance, on its own `wptests_` tables:
 	  npm run env:test:start
 	  npm run test:integration
-	To run a single test file, add its path after npm's double dash.
+	To run only some tests, pass PHPUnit's filter after two double dashes (npm's,
+	then Composer's), e.g. a test class name: filter=Test_Greeting.
 
 	In each plugin or theme, integration tests go in tests/test-*.php: the
 	convention of `wp scaffold plugin-tests`. Blocks and theme styles come from
