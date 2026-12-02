@@ -1,3 +1,21 @@
 {
-	"recommendations": [ "xdebug.php-debug" ]
+	// VS Code offers to install these when the project is opened. They show in the
+	// editor the same errors as `npm run lint`, using the project's own tools and
+	// configuration (vendor/, node_modules/, the rulesets and config files).
+	"recommendations": [
+		// .editorconfig: tabs, final newline, no trailing spaces. VS Code doesn't read it on its own.
+		"EditorConfig.EditorConfig",
+		// npm run lint:js: ESLint, with the TypeScript and Prettier rules.
+		"dbaeumer.vscode-eslint",
+		// npm run lint:css: stylelint, with WordPress's rules.
+		"stylelint.vscode-stylelint",
+		// npm run lint:php: PHPCS, with each plugin's own ruleset. Also formats PHP (PHPCBF).
+		"valeryanm.vscode-phpsab",
+		// npm run lint:phpstan: PHPStan.
+		"SanderRonde.phpstan-vscode",
+		// PHP IntelliSense.
+		"bmewburn.vscode-intelephense-client",
+		// Xdebug (see .vscode/launch.json).
+		"xdebug.php-debug"
+	]
 }

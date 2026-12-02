@@ -1,0 +1,16 @@
+{
+	// The same settings as in the .code-workspace file, for when the folder is opened
+	// directly: VS Code reads window-level settings (like the Intelephense ones) only from
+	// the .code-workspace file when a workspace is open, and only from here when a folder
+	// is. Keep both files in sync. The .code-workspace file explains each setting.
+	"intelephense.files.maxSize": 10000000,
+	"intelephense.environment.phpVersion": "8.3.0",
+	"[php]": {
+		"editor.defaultFormatter": "valeryanm.vscode-phpsab"
+	},
+	"intelephense.format.enable": false,
+	"php.validate.enable": false,
+	"stylelint.validate": [ "css", "scss" ],
+	"css.validate": false,
+	"scss.validate": false
+}

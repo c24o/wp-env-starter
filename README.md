@@ -290,6 +290,31 @@ request, in three parallel jobs:
 When end-to-end tests fail, the run keeps their report, screenshots and traces for 7 days, as
 the `playwright-report` artifact.
 
+## VS Code
+
+Open the project through its `.code-workspace` file. VS Code then offers to install the
+extensions in `.vscode/extensions.json`, which show in the editor the same errors as
+`npm run lint`, with the project's own tools and configuration: EditorConfig, ESLint,
+Stylelint, PHP Sniffer & Beautifier (PHPCS), PHPStan, Intelephense (PHP IntelliSense) and
+PHP Debug (see [Xdebug on Linux](#xdebug-on-linux)). They run the tools from `vendor/` and
+`node_modules/`, so run `npm install` and `npm run composer -- install` first.
+
+Intelephense learns WordPress's functions, classes and hooks from the WordPress stubs that
+Composer installs (`vendor/php-stubs/wordpress-stubs`), so run `npm run composer -- install`
+first. The stub file is bigger than Intelephense's default 1 MB limit per file, so the
+`.code-workspace` file raises the limit to 10 MB and explains why.
+
+The workspace settings also make the editor match the npm commands:
+
+- **Format PHP** with PHP Sniffer & Beautifier (PHPCBF, WordPress style), like
+  `npm run format:php`. Intelephense's formatter, which uses another style, is off.
+- **Stylelint** checks CSS and SCSS with WordPress's rules: the root `.stylelintrc.json`
+  extends the configuration of `@wordpress/scripts`, which `npm run lint:css` uses too.
+- **VS Code's own PHP and CSS/SCSS checks are off**: Intelephense and Stylelint replace them.
+
+The same settings are in `.vscode/settings.json`, for when the folder is opened directly.
+Keep both files in sync.
+
 ## Xdebug on Linux
 
 Start the site with `npm run env:start:xdebug` and use the **Listen for Xdebug (wp-env)**

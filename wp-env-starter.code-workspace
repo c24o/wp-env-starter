@@ -4,5 +4,39 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	// These settings are also in .vscode/settings.json, for when the folder is opened
+	// directly: VS Code reads window-level settings (like the Intelephense ones) only from
+	// this file when a workspace is open, and only from that one when a folder is.
+	"settings": {
+		// Intelephense (PHP IntelliSense) learns WordPress's functions, classes and hooks
+		// from vendor/php-stubs/wordpress-stubs/wordpress-stubs.php, which Composer installs
+		// for PHPStan. That single file is about 5.7 MB (WordPress 7.1), 82% of it WordPress's
+		// documentation, and Intelephense skips any file over 1 MB by default: it would then
+		// report every WordPress function as unknown.
+		// The limit applies to each file, and no other PHP file here is over 1 MB. 10 MB
+		// leaves room for the stubs to grow with WordPress: from 4.2 MB (5.9) to 5.7 MB (7.1).
+		"intelephense.files.maxSize": 10000000,
+
+		// The project's lowest PHP version, so Intelephense flags newer PHP features.
+		// `npm run init` keeps it in sync with .wp-env.json.
+		"intelephense.environment.phpVersion": "8.3.0",
+
+		// Format PHP like `npm run format:php`: PHPCBF with the project's PHPCS rulesets
+		// (WordPress style), through PHP Sniffer & Beautifier. Intelephense's own formatter
+		// uses another style (PSR-12), so it's turned off.
+		"[php]": {
+			"editor.defaultFormatter": "valeryanm.vscode-phpsab"
+		},
+		"intelephense.format.enable": false,
+
+		// Intelephense already reports PHP errors: VS Code's own PHP checks would repeat them.
+		"php.validate.enable": false,
+
+		// Stylelint checks CSS and SCSS with WordPress's rules, like `npm run lint:css`
+		// (.stylelintrc.json). VS Code's own CSS and SCSS checks would add other, sometimes
+		// contradictory, messages.
+		"stylelint.validate": [ "css", "scss" ],
+		"css.validate": false,
+		"scss.validate": false
+	}
 }

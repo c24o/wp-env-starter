@@ -427,8 +427,16 @@ for ( const relative of filesIn( 'tests/phpunit' ) ) {
 		content.replace( /@package \S+/g, `@package ${ name }` )
 	);
 }
-for ( const workspace of globSync( '*.code-workspace', { cwd: root } ) ) {
-	move( workspace, `${ name }.code-workspace` );
+// Rename the VS Code workspace file, unless there are several: only one could take the name.
+const workspaceFiles = globSync( '*.code-workspace', { cwd: root } );
+if ( workspaceFiles.length === 1 ) {
+	move( workspaceFiles[ 0 ], `${ name }.code-workspace` );
+} else if ( workspaceFiles.length > 1 ) {
+	console.log(
+		`Note: several .code-workspace files (${ workspaceFiles.join(
+			', '
+		) }): none renamed.`
+	);
 }
 
 /* ------------------------------------------------------------------------ *
@@ -454,6 +462,19 @@ edit( 'phpstan.neon.dist', ( content ) =>
 		.replace( /phpVersion: \d+/, `phpVersion: ${ phpId }` )
 		.replace( /must support \([\d.]+\)/, `must support (${ php })` )
 );
+
+// VS Code's PHP IntelliSense (Intelephense). These files have comments: edited as text.
+for ( const relative of [
+	'.vscode/settings.json',
+	...globSync( '*.code-workspace', { cwd: root } ),
+] ) {
+	edit( relative, ( content ) =>
+		content.replace(
+			/("intelephense\.environment\.phpVersion":\s*")[^"]*(")/,
+			`$1${ php }.0$2`
+		)
+	);
+}
 
 const rulesets = [
 	'phpcs.xml.dist',
