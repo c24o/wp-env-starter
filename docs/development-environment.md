@@ -58,6 +58,9 @@ in Docker:
 
 ## Commands
 
+`package.json` describes every script in `scripts-descriptions`. When you add a script, add
+its description there too.
+
 | Command | Checks or does | Needs |
 |---|---|---|
 | `npm run build` | Builds every plugin and theme (`wp-scripts build`) into its `build/`. | |

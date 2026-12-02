@@ -96,6 +96,9 @@ with a single `package-lock.json`. Each keeps its own `package.json`, `src/` and
 
 ## Daily commands
 
+`package.json` also describes each script, in its `scripts-descriptions` field. When you add
+a script, describe it there too.
+
 ### Environment
 
 | Command | What it does |
