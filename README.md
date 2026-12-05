@@ -373,6 +373,18 @@ inside the containers, so they can't write to your files. The project works arou
 ## Notes on versions
 
 - **PHPUnit 9.6**, with the PHPUnit Polyfills, so tests stay compatible with newer versions.
+- **Brain Monkey** fakes WordPress in the PHP unit tests, rather than WP_Mock:
+  - WP_Mock 1.1 requires PHPUnit 9.6, so it would keep the project from moving to a newer
+    PHPUnit. Brain Monkey doesn't depend on PHPUnit, and the polyfills' base class runs the
+    tests on PHPUnit 9 to 12.
+  - Brain Monkey registers hooks, so `has_action()` and `has_filter()` work in tests. WP_Mock's
+    `add_action()` and `add_filter()` store nothing.
+  - Brain Monkey fails a test that calls a function faked only in an earlier test. WP_Mock,
+    unless its strict mode is on, returns `null`, so the result depends on the order of the
+    tests.
+
+  WP_Mock's advantage is that 10up maintains it; Brain Monkey is a smaller project. If it's
+  ever abandoned, only `tests/phpunit/Base_Unit_Test_Case.php` and the tests' fakes change.
 - **TypeScript 6.0**: `typescript-eslint`, used to lint TypeScript, supports versions below 6.1.
 - **PHPCompatibilityWP 3.0 alpha** (with PHPCompatibility 10.0.0-alpha2): the stable version
   has no checks for PHP 8. Alpha 3 of PHPCompatibility needs PHP_CodeSniffer 4, which WPCS

@@ -164,6 +164,11 @@ tests are references for each kind: follow them.
   plugin file in a unit test: it calls WordPress functions as soon as it loads.
 - In Brain Monkey tests: `Functions\expect()` checks a call, `Functions\when()` fakes a result,
   `Functions\stubTranslationFunctions()` and `stubEscapeFunctions()` fake the common ones.
+  Hooks are really registered, so `has_action()` and `has_filter()` work. Fake every other
+  WordPress function a test calls, in that test: one faked only in an earlier test fails.
+- Don't add WP_Mock or another WordPress mocking library: WP_Mock requires PHPUnit 9.6 and
+  would keep the project from upgrading PHPUnit. `README.md`, section "Notes on versions",
+  explains the choice.
 - End-to-end tests share the test site's database: delete what a test creates, e.g. with
   `requestUtils.deleteAllPosts()`. Avoid `page.waitForTimeout()`.
 - Failed end-to-end tests leave screenshots and traces in `artifacts/test-results/`.
