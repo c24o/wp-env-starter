@@ -51,8 +51,19 @@ const commandLineScripts = {
 	rules: { 'no-console': 'off' },
 };
 
+/*
+ * Tell the TypeScript parser where the project is. Otherwise it guesses from
+ * the ESLint config files it finds, and fails with "multiple candidate
+ * TSConfigRootDirs" when it finds more than one.
+ */
+const typeScriptRoot = {
+	files: [ '**/*.{ts,tsx,mts,cts}' ],
+	languageOptions: { parserOptions: { tsconfigRootDir: __dirname } },
+};
+
 module.exports = [
 	...wordpressConfig,
+	typeScriptRoot,
 	...endToEndTests,
 	...testDependencies,
 	commandLineScripts,
