@@ -5,7 +5,7 @@
 	"recommendations": [
 		// .editorconfig: tabs, final newline, no trailing spaces. VS Code doesn't read it on its own.
 		"EditorConfig.EditorConfig",
-		// npm run lint:js: ESLint, with the TypeScript and Prettier rules.
+		// npm run lint:js: ESLint, with the TypeScript and Prettier rules. Also formats JavaScript and TypeScript.
 		"dbaeumer.vscode-eslint",
 		// npm run lint:css: stylelint, with WordPress's rules.
 		"stylelint.vscode-stylelint",

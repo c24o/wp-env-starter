@@ -37,6 +37,24 @@
 		// contradictory, messages.
 		"stylelint.validate": [ "css", "scss" ],
 		"css.validate": false,
-		"scss.validate": false
+		"scss.validate": false,
+
+		// Format JavaScript and TypeScript like `npm run format:js`: ESLint's fixes with
+		// the project's rules (eslint.config.cjs, WordPress style with Prettier), through
+		// the ESLint extension. VS Code's own formatter for these languages uses another
+		// style (spaces, no padding inside parentheses) that `npm run lint:js` rejects.
+		"eslint.format.enable": true,
+		"[javascript]": {
+			"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		},
+		"[javascriptreact]": {
+			"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		},
+		"[typescript]": {
+			"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		},
+		"[typescriptreact]": {
+			"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		}
 	}
 }
